@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MULTIDESTINO-EXPRESS | Tarjeta Digital</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #0056b3; /* Azul profesional */
+            --accent-color: #25d366;  /* Verde WhatsApp */
+            --text-dark: #333;
+            --bg-light: #f4f7f6;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-light);
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .card-container {
+            width: 90%;
+            max-width: 400px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            overflow: hidden;
+            text-align: center;
+            padding-bottom: 20px;
+        }
+
+        .header-logo {
+            background: var(--primary-color);
+            padding: 30px;
+            color: white;
+        }
+
+        .logo-placeholder {
+            width: 120px;
+            height: 120px;
+            background: white;
+            border-radius: 50%;
+            margin: 0 auto 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border: 4px solid #fff;
+        }
+
+        .logo-placeholder img {
+            max-width: 80%;
+            /* Aquí se insertará el logo extraído con claridad */
+        }
+
+        h1 { font-size: 1.5rem; margin: 10px 0; }
+        p.slogan { font-style: italic; color: #eee; font-size: 0.9rem; }
+
+        .services-grid {
+            padding: 20px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            font-size: 0.85rem;
+        }
+
+        .service-item {
+            background: #f9f9f9;
+            padding: 10px;
+            border-radius: 10px;
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .action-buttons {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .btn {
+            text-decoration: none;
+            padding: 15px;
+            border-radius: 50px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: transform 0.2s;
+        }
+
+        .btn:active { transform: scale(0.95); }
+
+        .btn-whatsapp { background: var(--accent-color); color: white; }
+        .btn-call { background: var(--primary-color); color: white; }
+        .btn-facebook { background: #1877f2; color: white; }
+
+        .footer {
+            font-size: 0.7rem;
+            color: #888;
+            margin-top: 20px;
+            padding: 10px;
+        }
+
+        /* Control de Suscripción Invisible */
+        #status-check { display: none; }
+    </style>
+</head>
+<body>
+
+    <div class="card-container">
+        <div class="header-logo">
+            <div class="logo-placeholder">
+                <i class="fas fa-shipping-fast fa-3x" style="color: var(--primary-color);"></i>
+            </div>
+            <h1>MULTIDESTINO-EXPRESS</h1>
+            <p class="slogan">"El servicio más eficiente, seguro y confiable"</p>
+        </div>
+
+        <div class="services-grid">
+            <div class="service-item"><i class="fas fa-door-open"></i> Puerta a Puerta</div>
+            <div class="service-item"><i class="fas fa-bolt"></i> Viajes Express</div>
+            <div class="service-item"><i class="fas fa-dog"></i> Mascotas</div>
+            <div class="service-item"><i class="fas fa-box"></i> Encomiendas</div>
+            <div class="service-item"><i class="fas fa-truck-ramp-box"></i> Mudanzas</div>
+            <div class="service-item"><i class="fas fa-motorcycle"></i> Carga/Motos</div>
+        </div>
+
+        <div class="action-buttons">
+            <a href="https://wa.me/573218650433" class="btn btn-whatsapp">
+                <i class="fab fa-whatsapp"></i> WhatsApp Directo
+            </a>
+            <a href="tel:+573218650433" class="btn btn-call">
+                <i class="fas fa-phone-alt"></i> Llamar Ahora
+            </a>
+            <a href="https://www.facebook.com/profile.php?id=61565801456045" class="btn btn-facebook">
+                <i class="fab fa-facebook"></i> Facebook Oficial
+            </a>
+        </div>
+
+        <div class="footer">
+            <p>Fecha de consulta: <span id="current-date"></span></p>
+            <p>App desarrollada por <strong>Vibras Positivas (3117700431)</strong> © Todos los derechos reservados.</p>
+        </div>
+    </div>
+
+    <script>
+        // Fecha y Hora Real de Colombia
+        const options = { timeZone: 'America/Bogota', year: 'numeric', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit' };
+        document.getElementById('current-date').innerText = new Intl.DateTimeFormat('es-CO', options).format(new Date());
+
+        // Control Invisible de Suscripción (Lógica de Vencimiento)
+        const fechaVencimiento = new Date('2027-03-14'); // Ejemplo a 1 año
+        const hoy = new Date();
+        
+        if (hoy > fechaVencimiento) {
+            document.body.innerHTML = "<div style='text-align:center; padding:50px;'><h1>Servicio Suspendido</h1><p>Por favor contacte a Vibras Positivas para renovar su tarjeta digital.</p></div>";
+        }
+    </script>
+</body>
+</html>
